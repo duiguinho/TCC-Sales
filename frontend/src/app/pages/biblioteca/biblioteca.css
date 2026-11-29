@@ -220,22 +220,312 @@ mat-paginator{
     transition: 0.2s;
 }
 
-@media screen and (max-width:380px){
+@media screen and (max-width:1035px){
     main{
-        padding-left: 0px;
-        padding-right: 0px;
-        height: 70vh;
+        height: 89vh;
     }
 
     .livros{
+        gap: 10px;
+    }
+    
+    .livro{
+        width: 190px;
+        height: 340px;
+        padding: 1.5px !important;
+    }
+}
+@media screen and (max-width:970px) {
+    main{
+        height: 86vh !important;
+    }
+    
+    .livro{
+        width: 175px !important;
+    }
+}
+@media screen and (max-width:770px){
+    .livros{
+        gap: 10px;
+    }
+    
+    .livro{
+        width: 130px !important;
+        height: 290px !important;
+        padding: 1.5px !important;
+    }
+}
+@media screen and (max-width:450px){
+    main{
+        height: 86vh !important;
+    } 
+    
+    .livros{
         padding-left: 10px;
         padding-right: 10px;
-        gap: 10px;
+        gap: 5px;
     }
 
     .livro{
-        width: 60px;
-        height: 130px;
+        width: 80px !important;
+        height: 180px !important;
+        padding: 1px !important;
+    }
+
+    h1{
+        font-size: 1.2rem;
+    }
+
+    #h3{
+        font-size: 0.7rem;
+    }
+
+    #barraPesquisa{
+        padding: 4px;
+        font-size: 0.7rem;
+    }
+
+    .filtros{
+        margin-top: 25px;
+        gap: 10px;
+    }
+
+    .filtrobutton{
+        width: 65px;
+        padding: 1px;
+        font-size: 0.53rem;
+    }
+
+    .livro, h2{
+        font-size: 0.5rem;
+        overflow: visible;
+    }
+    .livro, #autor-livro-card{
+        padding: 0;
+        margin: 0;
+        font-size: 0;
+    }
+
+    .disponivel, .indisponivel{
+        padding: 0px;
+        padding-left: 2px;
+        padding-right: 2px;
+        font-size: 0.4rem;
+        border-radius: 10px;
+    }
+
+    mat-paginator{
+        margin-top: 0px;
+    }
+
+    .offcanvas{
+        width: 50%;
+        padding: 15px;
+    }
+
+    .offcontainer{
+        padding: 10px;
+    }
+
+    .offcontainer{
+        height: auto;
+    }
+    
+
+    #livroInformacoesLabel{
+        font-size: 0.85rem;
+    }
+
+    p{
+        font-size: 0.6rem;
+        line-height: 1;
+    }
+
+    h3{
+        font-size: 0.6rem;
+    }
+
+    .disponivel-info{
+    width:min-content;
+    padding: 3px;
+    padding-left: 7px;
+    padding-right: 7px;
+    border-radius: 20px;
+    background-color: var(--second-correct-color);
+    color: var(--correct-color);
+    font-size: 0.80rem;
+    font-family: var(--font-league-spartan);
+    font-weight: bold;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    }
+
+    .indisponivel-info{
+    width: min-content;
+    padding: 3px;
+    padding-left: 7px;
+    padding-right: 7px;
+    border-radius: 20px;
+    background-color: var(--second-wrong-color);
+    color: var(--wrong-color);
+    font-size: 0.80rem;
+    font-family: var(--font-league-spartan);
+    font-weight: bold;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    }
+}
+@media screen and (max-width:420px){
+    
+    .livro{
+        width: 75px !important;
+        height: 180px !important;
+    }
+}
+@media screen and (max-width:400px){
+    main{
+        height: 85vh !important;
+    } 
+    
+    .livros{
+        padding-left: 10px;
+        padding-right: 10px;
+        gap: 5px !important;
+    }
+
+    .livro{
+        width: 71px !important;
+        height: 150px !important;
+        padding: 1px !important;
+    }
+
+    h1{
+        font-size: 1.2rem;
+    }
+
+    #h3{
+        font-size: 0.7rem;
+    }
+
+    #barraPesquisa{
+        padding: 4px;
+        font-size: 0.7rem;
+    }
+
+    .filtros{
+        margin-top: 25px;
+        gap: 10px;
+    }
+
+    .filtrobutton{
+        width: 65px;
+        padding: 1px;
+        font-size: 0.53rem;
+    }
+
+    .livro, h2{
+        font-size: 0.5rem;
+        overflow: visible;
+    }
+    .livro, #autor-livro-card{
+        padding: 0;
+        margin: 0;
+        font-size: 0;
+    }
+
+    .disponivel, .indisponivel{
+        padding: 0px;
+        padding-left: 2px;
+        padding-right: 2px;
+        font-size: 0.4rem;
+        border-radius: 10px;
+    }
+
+    mat-paginator{
+        margin-top: 0px;
+    }
+
+    .offcanvas{
+        width: 50%;
+        padding: 15px;
+    }
+
+    .offcontainer{
+        padding: 10px;
+    }
+
+    .offcontainer{
+        height: auto;
+    }
+    
+
+    #livroInformacoesLabel{
+        font-size: 0.85rem;
+    }
+
+    p{
+        font-size: 0.6rem;
+        line-height: 1;
+    }
+
+    h3{
+        font-size: 0.6rem;
+    }
+
+    .disponivel-info{
+    width:min-content;
+    padding: 3px;
+    padding-left: 7px;
+    padding-right: 7px;
+    border-radius: 20px;
+    background-color: var(--second-correct-color);
+    color: var(--correct-color);
+    font-size: 0.80rem;
+    font-family: var(--font-league-spartan);
+    font-weight: bold;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    }
+
+    .indisponivel-info{
+    width: min-content;
+    padding: 3px;
+    padding-left: 7px;
+    padding-right: 7px;
+    border-radius: 20px;
+    background-color: var(--second-wrong-color);
+    color: var(--wrong-color);
+    font-size: 0.80rem;
+    font-family: var(--font-league-spartan);
+    font-weight: bold;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    }
+}
+@media screen and (max-width:380px){
+    main{
+        height: 80vh !important;
+        padding-left: 0px;
+        padding-right: 0px;
+    }
+
+    .livros{
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        gap: 10px !important;
+    }
+
+    .livro{
+        width: 60px !important;
+        height: 130px !important;
         padding: 1px !important;
     }
 
