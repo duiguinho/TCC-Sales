@@ -8,7 +8,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "jornal-fucking-sales": {
+    "jornal-sales": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -63,10 +63,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "jornal-fucking-sales:build:production"
+              "buildTarget": "jornal-sales:build:production"
             },
             "development": {
-              "buildTarget": "jornal-fucking-sales:build:development"
+              "buildTarget": "jornal-sales:build:development"
             }
           },
           "defaultConfiguration": "development"
