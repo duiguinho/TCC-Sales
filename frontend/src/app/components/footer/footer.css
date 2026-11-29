@@ -1,100 +1,121 @@
-*{
+
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
-footer{
+footer {
     width: 100%;
-    height: 160px;
+    min-height: 90px;
     background-color: var(--secondary-color);
     display: flex;
     flex-direction: column;
     align-items: center;
+    padding: 10px 0;
 }
 
-.rodape{
-    width: 100%;
-    height: 80%;
+.rodape {
+    width: 90%;
+    max-width: 1200px;
+    min-height: 60px;
     display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
-.p-half{
+.p-half,
+.s-half {
     width: 50%;
-    height: 100%;
-}
-
-.s-half{
-    width: 50%;
-    height: 100%;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: end;
-    padding: 30px;
-}
-
-.entre-title{
-    width: 200px;
-    display: flex;
-    justify-content: center;
-}
-
-.entre-contato{
-    padding: 5px;
-    width: 200px;
-    display: flex;
-    justify-content: center;
-}
-
-.instagram{
-    width: 28px;
-    height: 28px;
-    background-color: white;
-    border-radius: 100%;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
     align-items: center;
 }
 
-img{
-    width: 20px;
+.p-half {
+    justify-content: flex-start;
 }
 
-p{
+.s-half {
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.entre-title {
+    width: auto;
+}
+
+.entre-title p {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.entre-contato {
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.instagram {
+    width: 27px;
+    height: 27px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.instagram img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+footer p {
     color: white;
-    font-size: 0.9rem;
+    font-size: 0.75rem;
 }
 
-hr{
+footer hr {
     width: 90%;
-    border: 1px solid white;
+    max-width: 1200px;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-@media screen and (max-width:380px) {
-    footer{
-        height: 150px;
+@media screen and (max-width: 480px) {
+    footer {
+        min-height: 75px;
+        padding: 8px 0;
     }
 
-    p{
-        font-size: 0.6rem;
+    .rodape {
+        width: 92%;
+        min-height: 50px;
     }
 
-    .instagram{
-        width: 25px;
-        height: 25px;
+    .s-half {
+        gap: 8px;
     }
 
-    img{
-        width: 17px;
+    footer p {
+        font-size: 0.62rem;
     }
 
-    .entre-contato{
-        justify-content: end;
+    .entre-title p {
+        font-size: 0.68rem;
     }
-    
-    .entre-title{
-        justify-content: end;
+
+    .instagram {
+        width: 24px;
+        height: 24px;
+    }
+
+    .instagram img {
+        width: 14px;
+        height: 14px;
     }
 }
-
