@@ -1,75 +1,123 @@
+
 <div class="nav">
 
+    <a class="btn-hamburguer"
+       data-bs-toggle="offcanvas"
+       href="#offcanvasExample"
+       role="button"
+       aria-controls="offcanvasExample">
 
-  <a class="btn-hamburguer" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button"
-    aria-controls="offcanvasExample">
-    <img id="hamburguer" src="images/hamburger.png" alt="">
-  </a>
+        <img id="hamburguer" src="images/hamburger.png" alt="Menu">
+    </a>
 
+    <div class="perfil-position">
 
-  <div class="perfil-position">
-    @if (auth.usuario$ | async; as usuario) {
-    <div class="perfil-login">
-      <button type="button" class="btn-perfil" (click)="abrirPerfil()" title="Meu perfil">
-        <img src="images/user.png" alt="Meu perfil">
-      </button>
-    </div>
-    } @else {
-    <div class="perfil-login">
-      <button type="button" (click)="abrirLogin()">
-        <img src="images/user.png" alt="Entrar">
-      </button>
-    </div>
-    }
-  </div>
+        @if (auth.usuario$ | async; as usuario) {
 
+            <div class="perfil-login">
+                <button type="button"
+                        class="btn-perfil"
+                        (click)="abrirPerfil()"
+                        title="Meu perfil">
 
+                    <img src="images/user.png" alt="Meu perfil">
+                </button>
+            </div>
 
-  <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
-    <div class="offcanvas-header">
-      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-    </div>
-    <div class="offcanvas-body">
-      <a class="rotas" routerLink="/pg-inicial" (click)="fecharMenu()">
-        <ul>PÁGINA INICIAL</ul>
-      </a>
-      <a class="rotas" routerLink="/pg-biblioteca" (click)="fecharMenu()">
-        <ul>BIBLIOTECA</ul>
-      </a>
+        } @else {
 
-      @if (auth.temCargo(['aluno'])) {
-      <a class="rotas" routerLink="/pg-sala" (click)="fecharMenu()">
-        <ul>ÁREA DO ALUNO</ul>
-      </a>
-      }
+            <div class="perfil-login">
+                <button type="button" (click)="abrirLogin()">
+                    <img src="images/user.png" alt="Entrar">
+                </button>
+            </div>
 
-      @if (auth.temCargo(['administrador'])) {
-      <a class="rotas" routerLink="/pg-users-adm" routerLinkActive="active" (click)="fecharMenu()">
-        <ul>ADMINISTRAÇÃO</ul>
-      </a>
-      }
-
-
-      @if (podeGerenciarTurma) {
-      <a class="rotas" routerLink="/gerenciar-turma" routerLinkActive="active" (click)="fecharMenu()">
-        <ul>GERENCIAR SALA</ul>
-      </a>
-      }
-
-
-      @if (auth.temCargo(['administrador'])) {
-      <a class="rotas" routerLink="/editar-pg-inicial" (click)="fecharMenu()">
-        <ul>EDITAR PÁGINA INICIAL</ul>
-      </a>
-      }
-      @if (auth.temCargo(['bibliotecario'])) {
-      <a class="rotas" routerLink="/pg-dashboard" (click)="fecharMenu()">
-        <ul>DASHBOARD</ul>
-      </a>
-      }
+        }
 
     </div>
-  </div>
 
+    <div class="offcanvas offcanvas-start"
+         tabindex="-1"
+         id="offcanvasExample"
+         aria-labelledby="offcanvasExampleLabel">
+
+        <div class="offcanvas-header">
+
+            <button type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="offcanvas"
+                    aria-label="Fechar">
+            </button>
+
+        </div>
+
+        <div class="offcanvas-body">
+
+            <a class="rotas"
+               routerLink="/pg-inicial"
+               data-bs-dismiss="offcanvas">
+                <ul>PÁGINA INICIAL</ul>
+            </a>
+
+            <a class="rotas"
+               routerLink="/pg-biblioteca"
+               data-bs-dismiss="offcanvas">
+                <ul>BIBLIOTECA</ul>
+            </a>
+
+            @if (auth.temCargo(['aluno'])) {
+
+                <a class="rotas"
+                   routerLink="/pg-sala"
+                   data-bs-dismiss="offcanvas">
+                    <ul>ÁREA DO ALUNO</ul>
+                </a>
+
+            }
+
+            @if (auth.temCargo(['administrador'])) {
+
+                <a class="rotas"
+                   routerLink="/pg-users-adm"
+                   routerLinkActive="active"
+                   data-bs-dismiss="offcanvas">
+                    <ul>ADMINISTRAÇÃO</ul>
+                </a>
+
+            }
+
+            @if (podeGerenciarTurma) {
+
+                <a class="rotas"
+                   routerLink="/gerenciar-turma"
+                   routerLinkActive="active"
+                   data-bs-dismiss="offcanvas">
+                    <ul>GERENCIAR SALA</ul>
+                </a>
+
+            }
+
+            @if (auth.temCargo(['administrador'])) {
+
+                <a class="rotas"
+                   routerLink="/editar-pg-inicial"
+                   data-bs-dismiss="offcanvas">
+                    <ul>EDITAR PÁGINA INICIAL</ul>
+                </a>
+
+            }
+
+            @if (auth.temCargo(['bibliotecario'])) {
+
+                <a class="rotas"
+                   routerLink="/pg-dashboard"
+                   data-bs-dismiss="offcanvas">
+                    <ul>DASHBOARD</ul>
+                </a>
+
+            }
+
+        </div>
+    </div>
 
 </div>

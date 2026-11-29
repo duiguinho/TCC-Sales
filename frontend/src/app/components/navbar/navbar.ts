@@ -25,12 +25,13 @@ interface Sala {
   styleUrl: './navbar.css',
 })
 export class Navbar implements OnInit, OnDestroy {
+
   private readonly apiUrl = 'http://127.0.0.1:8000/api';
 
   @ViewChild('sidenav') sidenav!: MatSidenav;
 
-
   podeGerenciarTurma = false;
+
   private usuarioSubscription?: Subscription;
 
   constructor(
@@ -41,13 +42,17 @@ export class Navbar implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
+
     console.log('NAVBAR INICIADA');
+
+    this.corrigirBackdrop();
 
     this.usuarioSubscription = this.auth.usuario$.subscribe({
       next: (usuario) => {
         console.log('USUÁRIO RECEBIDO NA NAVBAR:', usuario);
         this.verificarRepresentante(usuario);
       },
+
       error: (erro) => {
         console.error('Erro ao observar o usuário:', erro);
       }
@@ -58,7 +63,28 @@ export class Navbar implements OnInit, OnDestroy {
     this.usuarioSubscription?.unsubscribe();
   }
 
+  // Corrige o fundo escuro após fechar o menu
+  private corrigirBackdrop(): void {
+
+    const elemento = document.getElementById('offcanvasExample');
+
+    if (!elemento) return;
+
+    elemento.addEventListener('hidden.bs.offcanvas', () => {
+
+      document.querySelectorAll('.offcanvas-backdrop').forEach((backdrop) => {
+        backdrop.remove();
+      });
+
+      document.body.classList.remove('modal-open');
+      document.body.style.removeProperty('overflow');
+      document.body.style.removeProperty('padding-right');
+
+    });
+  }
+
   private verificarRepresentante(usuario: Usuario | null): void {
+
     this.podeGerenciarTurma = false;
 
     console.log('VERIFICANDO REPRESENTANTE:', usuario);
@@ -93,7 +119,9 @@ export class Navbar implements OnInit, OnDestroy {
     this.http
       .get<Sala>(`${this.apiUrl}/salas/${usuario.sala_id}`, { headers })
       .subscribe({
+
         next: (sala) => {
+
           console.log('SALA RETORNADA PELA API:', sala);
 
           const usuarioAtual = this.auth.obterUsuario();
@@ -110,6 +138,7 @@ export class Navbar implements OnInit, OnDestroy {
             this.podeGerenciarTurma
           );
         },
+
         error: (erro) => {
           console.error('ERRO AO BUSCAR A SALA:', erro);
           this.podeGerenciarTurma = false;
@@ -118,55 +147,42 @@ export class Navbar implements OnInit, OnDestroy {
   }
 
   abrirLogin(): void {
+
     this.dialog.open(LoginComponent, {
       width: '400px',
       maxWidth: '95vw',
       autoFocus: false,
       panelClass: 'login-dialog'
     });
+
   }
 
   sair(): void {
+
     this.auth.logout().subscribe({
+
       next: () => {
         this.auth.limparSessao();
         this.router.navigate(['/pg-inicial']);
       },
+
       error: () => {
         this.auth.limparSessao();
         this.router.navigate(['/pg-inicial']);
       }
+
     });
+
   }
 
   abrirPerfil(): void {
+
     this.dialog.open(PerfilUsuario, {
       width: '380px',
       maxWidth: '95vw',
       autoFocus: false
     });
+
   }
 
-  fecharMenu(): void {
-  const elemento = document.getElementById('offcanvasExample');
-
-  if (elemento) {
-    const menu = Offcanvas.getInstance(elemento);
-
-    if (menu) {
-      menu.hide();
-    }
-  }
-
-  // Remove possíveis resíduos do Offcanvas
-  setTimeout(() => {
-    document.querySelectorAll('.offcanvas-backdrop').forEach((backdrop) => {
-      backdrop.remove();
-    });
-
-    document.body.classList.remove('modal-open');
-    document.body.style.removeProperty('overflow');
-    document.body.style.removeProperty('padding-right');
-  }, 300);
-}
 }

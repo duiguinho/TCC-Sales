@@ -1,96 +1,136 @@
 
+.nav {
+    width: 100%;
+    height: 50px;
+    background-color: #721111;
+    padding-left: 20px;
+    display: flex;
+    align-items: center;
+}
 
-    .nav{
-        width: 100%;
-        height: 50px;
-        background-color: #721111;
-        padding-left: 20px;
-        display: flex;
-        align-items: center;
-    }
-
-    .btn-hamburger {
-    display: inline-block ;
+.btn-hamburguer {
+    display: inline-block;
     padding: 0;
     width: fit-content;
     height: fit-content;
     line-height: 1;
-    }
+}
 
-    .perfil-position{
+.perfil-position {
     margin-left: auto;
-        padding-right: 20px;
+    padding-right: 20px;
+}
+
+.perfil-login {
+    border-radius: 100%;
+    width: 32px;
+    height: 30px;
+    background-color: #721111;
+    overflow: hidden;
+    border: 1px solid white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+#hamburguer {
+    margin: 0;
+}
+
+img {
+    margin-top: 10px;
+    width: 27px;
+    height: 27px;
+}
+
+#offcanvasExample {
+    background-color: #721111;
+    width: 300px;
+    max-width: 85vw;
+}
+
+.offcanvas-body {
+    padding: 10px 12px;
+}
+
+.offcanvas-body a {
+    display: block;
+    text-decoration: none;
+}
+
+ul {
+    width: 100%;
+    min-height: 50px;
+    height: auto;
+    padding: 7px 12px;
+    margin: 0;
+    list-style: none;
+    transition: 0.5s;
+
+    display: flex;
+    align-items: center;
+}
+
+ul:hover {
+    background-color: #430a0a;
+}
+
+.rotas {
+    font-size: 1rem;
+    color: white;
+    text-decoration: none;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+h1 {
+    color: white;
+    font-size: 1rem;
+    margin-top: 9.1px;
+    margin-left: 1rem;
+    font-family: var(--font-montserrat);
+}
+
+/* Responsividade para celulares */
+@media screen and (max-width: 576px) {
+
+    #offcanvasExample {
+        width: 80vw;
+        max-width: 320px;
     }
 
-    .perfil-login{
-        border-radius: 100%;
-        width: 32px;
-        height: 30px;
-        background-color: #721111;
-        overflow: hidden;
-        border: 1px solid white;
-        
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        cursor: pointer;
-        
+    .offcanvas-body {
+        padding: 8px;
     }
 
-
-    #hamburguer{
-        margin: 0;
+    ul {
+        min-height: 48px;
+        padding: 7px 10px;
+        font-size: 0.85rem;
     }
 
-    img{
-        margin-top: 10px;
-        width: 27px;
-        height: 27px;
+    .rotas {
+        font-size: 0.9rem;
     }
 
-    #offcanvasExample{
-        background-color: #721111;
-
+    .nav {
+        padding-left: 15px;
     }
 
-    ul{
-        width: 100%;
-        
-        height: 50px;
-        padding: 7px;
-        transition: 0.5s;
+    .perfil-position {
+        padding-right: 15px;
+    }
+}
 
-        display: flex;
-        align-items: center;
+/* Celulares pequenos */
+@media screen and (max-width: 360px) {
+
+    #offcanvasExample {
+        width: 85vw;
     }
 
-    ul:hover{
-        background-color: #430a0a;
+    ul {
+        font-size: 0.8rem;
     }
-
-    .rotas{
-        font-size: 1rem;
-        color: white;
-        text-decoration: none;
-        font-family: 'Times New Roman', Times, serif;
-    }
-
-    h1{
-        color: white;
-        font-size: 1rem;
-        margin-top: 9.1px;
-        margin-left: 1rem;
-        font-family: var(--font-montserrat);
-    }
-
-
-    @media screen and (max-width:380px) {
-        #offcanvasExample{
-            width: 65%;
-        }
-
-        ul{
-            font-size: 0.8rem;
-            margin: 0;
-        }
-    }
+}
